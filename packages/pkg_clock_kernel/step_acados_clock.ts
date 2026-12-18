@@ -78,7 +78,10 @@ export function attach_acados_clock_scroll(el: HTMLElement): () => void {
       STATE[0] += (target - STATE[0]) * 0.25;
       STATE[1] *= 0.85;
     }
-    el.scrollTop = STATE[0];
+    const leadS = Math.min(0.0085, dt * 0.85);
+    const rawL = Math.abs(STATE[1]) > 35 ? STATE[0] + STATE[1] * leadS + 0.5 * STATE[2] * leadS * leadS : STATE[0];
+    const renderY = target >= STATE[0] ? Math.min(target, Math.max(STATE[0], rawL)) : Math.max(target, Math.min(STATE[0], rawL));
+    el.scrollTop = Math.max(0, Math.min(pMax, renderY));
     if (Math.abs(target - STATE[0]) < 0.4 && Math.abs(STATE[1]) < 8) {
       el.scrollTop = target;
       rafId = 0;
@@ -96,13 +99,13 @@ export function attach_acados_clock_scroll(el: HTMLElement): () => void {
     head = 0;
     count = 1;
     RING_Y[0] = startY;
-    RING_T[0] = performance.now();
+    RING_T[0] = (Number.isFinite(ev.timeStamp) && ev.timeStamp > 0) ? ev.timeStamp : performance.now();
   };
 
   const onMove = (ev: TouchEvent) => {
     if (!touching || ev.touches.length !== 1) return;
     const y = ev.touches[0].clientY;
-    const now = performance.now();
+    const now = (Number.isFinite(ev.timeStamp) && ev.timeStamp > 0) ? ev.timeStamp : performance.now();
     head = (head + 1) & 7;
     RING_Y[head] = y;
     RING_T[head] = now;

@@ -60,7 +60,18 @@
     aria-label={ariaLabel || placeholder}
     aria-expanded={open}
     class={`gs-inst-select-btn ${variant} ${open ? 'is-open' : ''}`}
-    onclick={() => { open = !open; }}
+    onpointerdown={(e) => {
+      if (e.button > 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      open = !open;
+    }}
+    onkeydown={(e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open = !open;
+      }
+    }}
   >
     {#if hasActiveDot && variant === 'primary'}
       <span class="gs-inst-led braun shrink-0"></span>
@@ -74,7 +85,7 @@
   {#if open}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <!-- svelte-ignore a11y_click_events_have_key_events -->
-    <div class="fixed inset-0 z-[1100] bg-transparent" onclick={() => { open = false; }}></div>
+    <div class="fixed inset-0 z-[1100] bg-transparent" onpointerdown={() => { open = false; }}></div>
     <div
       class={`gs-inst-popover absolute top-[calc(100%+4px)] z-[1101] min-w-[240px] max-w-[320px] max-h-[240px] overflow-y-auto overscroll-none ${align === 'right' ? 'right-0' : 'left-0'}`}
       role="listbox"

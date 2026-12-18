@@ -12,8 +12,8 @@ android {
         applicationId = "ai.groundstudio.clock"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0-os-scheduled"
+        versionCode = 2
+        versionName = "1.0.1-zero-lag-tap"
 
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         externalNativeBuild {

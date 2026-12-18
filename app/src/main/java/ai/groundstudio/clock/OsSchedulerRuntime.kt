@@ -38,4 +38,12 @@ object OsSchedulerRuntime {
             }
         }
     }
+
+    fun reportTapBoostNs(actualNs: Long = 7_600_000L) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            runCatching {
+                if (actualNs > 0L) adpfSession?.reportActualWorkDuration(actualNs)
+            }
+        }
+    }
 }

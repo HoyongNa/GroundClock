@@ -27,7 +27,17 @@
       role="radio"
       aria-checked={active}
       class={`gs-inst-seg-btn ${active ? 'is-active' : ''}`}
-      onclick={() => { if (!active) onChange(it.value); }}
+      onpointerdown={(e) => {
+        if (e.button > 0) return;
+        e.preventDefault();
+        if (!active) onChange(it.value);
+      }}
+      onkeydown={(e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && !active) {
+          e.preventDefault();
+          onChange(it.value);
+        }
+      }}
     >
       {it.label}
     </button>
