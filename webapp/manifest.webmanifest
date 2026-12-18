@@ -1,0 +1,26 @@
+{
+  "id": "/clock/",
+  "name": "GroundClock — 나노세컨드 정밀 시계",
+  "short_name": "GroundClock",
+  "description": "ARM64 하드웨어 카운터 & 칼만 오프셋 추정 기반 120Hz 나노세컨드 정밀 계측 크로노미터",
+  "start_url": "/clock/",
+  "scope": "/clock/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#faf9f5",
+  "theme_color": "#faf9f5",
+  "lang": "ko",
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://hoyongna.github.io/clock/manifest.webmanifest"
+    }
+  ],
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    { "src": "/clock/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/clock/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/clock/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

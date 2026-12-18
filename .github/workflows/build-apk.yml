@@ -1,0 +1,88 @@
+name: Build GroundClock APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify GroundClock Flat ROS2 & Requirements Gate (16/16)
+        run: |
+          node packages/pkg_release_gate/verify_requirements.mjs
+          test -f app/src/main/assets/ui/index.html
+          echo "GROUNDCLOCK_V1_GATE_PASS"
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Install Android SDK 35, NDK & CMake
+        run: |
+          SDKMGR="$(find /usr/local/lib/android/sdk/cmdline-tools -name sdkmanager | head -n 1)"
+          yes | "$SDKMGR" --licenses > /dev/null || true
+          "$SDKMGR" "platforms;android-35" "build-tools;35.0.0" "cmake;3.22.1" "ndk;26.3.11579264"
+
+      - name: Generate or Restore Signing Keystore
+        env:
+          GCLOCK_KEYSTORE_B64: ${{ secrets.GCLOCK_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$GCLOCK_KEYSTORE_B64" ]; then
+            printf '%s' "$GCLOCK_KEYSTORE_B64" | base64 -d > app/groundclock.p12
+          else
+            keytool -genkeypair -v -keystore app/groundclock.p12 -storetype PKCS12 \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -alias groundclock -storepass groundclock2026 -keypass groundclock2026 \
+              -dname "CN=GroundClock, OU=GroundStudio, O=GroundStudio, L=Seoul, ST=Seoul, C=KR"
+          fi
+          ls -lh app/groundclock.p12
+
+      - name: Build Signed Release APK (ARMv8-A CNTVCT_EL0 + 16KB ELF)
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+        run: |
+          gradle assembleRelease --no-daemon
+          ls -lh app/build/outputs/apk/release/app-release.apk
+          python3 -c '
+          import zipfile, subprocess, tempfile, os
+          with zipfile.ZipFile("app/build/outputs/apk/release/app-release.apk") as z:
+              names = set(z.namelist())
+              assert "lib/arm64-v8a/libgroundclock_core.so" in names, "Missing arm64 .so"
+              assert "lib/armeabi-v7a/libgroundclock_core.so" in names, "Missing armv7 .so"
+              assert "assets/ui/index.html" in names, "Missing bundled Chrome WebView UI"
+              with tempfile.TemporaryDirectory() as td:
+                  so_path = os.path.join(td, "libgroundclock_core.so")
+                  with open(so_path, "wb") as f:
+                      f.write(z.read("lib/arm64-v8a/libgroundclock_core.so"))
+                  out = subprocess.check_output(["readelf", "-lW", so_path], text=True)
+                  assert "0x4000" in out, f"Expected 16KB ELF alignment (0x4000), got:\n{out}"
+          print("GROUNDCLOCK_RELEASE_APK_16KB_GATE_PASS")
+          '
+
+      - name: Publish Signed Release APK to GitHub Releases (latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk GroundClock-v1.0.0-os-scheduled.apk
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest GroundClock-v1.0.0-os-scheduled.apk --clobber
+          else
+            gh release create latest GroundClock-v1.0.0-os-scheduled.apk \
+              --title "GroundClock v1.0.0 Nanosecond Chronometer (OS-Scheduled)" \
+              --notes "Signed 16KB-aligned Release APK with C11 ARMv8-A CNTVCT_EL0 / CLOCK_MONOTONIC_RAW hardware nanosecond JNI bridge + Big-core sched_setaffinity + Android ADPF 120Hz."
+          fi

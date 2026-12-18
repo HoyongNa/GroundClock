@@ -1,0 +1,19 @@
+[package]
+name = "pkg_release_gate"
+version = "1.0.0"
+role = "core"
+
+[[functions]]
+name = "sub_release_gate"
+file = "sub_release_gate.ts"
+kind = "sub"
+
+[[functions]]
+name = "verify_requirements"
+file = "verify_requirements.mjs"
+kind = "core"
+
+[[functions]]
+name = "pub_release_gate"
+file = "pub_release_gate.ts"
+kind = "pub"

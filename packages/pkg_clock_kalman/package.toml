@@ -1,0 +1,19 @@
+[package]
+name = "pkg_clock_kalman"
+version = "1.0.0"
+role = "core"
+
+[[functions]]
+name = "sub_clock_kalman"
+file = "sub_clock_kalman.ts"
+kind = "sub"
+
+[[functions]]
+name = "step_clock_kalman"
+file = "clock_kalman_step.jl"
+kind = "core"
+
+[[functions]]
+name = "pub_clock_kalman"
+file = "pub_clock_kalman.ts"
+kind = "pub"

@@ -1,0 +1,19 @@
+[package]
+name = "snk_clock_telemetry"
+version = "1.0.0"
+role = "sink"
+
+[[functions]]
+name = "sub_clock_telemetry"
+file = "sub_clock_telemetry.ts"
+kind = "sub"
+
+[[functions]]
+name = "export_clock_csv"
+file = "export_clock_csv.ts"
+kind = "core"
+
+[[functions]]
+name = "pub_clock_telemetry"
+file = "pub_clock_telemetry.ts"
+kind = "pub"

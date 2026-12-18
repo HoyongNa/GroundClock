@@ -1,0 +1,19 @@
+[package]
+name = "pkg_chronograph_core"
+version = "1.0.0"
+role = "core"
+
+[[functions]]
+name = "sub_chronograph"
+file = "sub_chronograph.ts"
+kind = "sub"
+
+[[functions]]
+name = "manage_chronograph"
+file = "manage_chronograph.ts"
+kind = "core"
+
+[[functions]]
+name = "pub_chronograph"
+file = "pub_chronograph.ts"
+kind = "pub"

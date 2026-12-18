@@ -1,0 +1,19 @@
+[package]
+name = "pkg_ui_clock_shell"
+version = "1.0.0"
+role = "ui"
+
+[[functions]]
+name = "sub_clock_shell"
+file = "sub_clock_shell.ts"
+kind = "sub"
+
+[[functions]]
+name = "render_clock_shell"
+file = "App.svelte"
+kind = "core"
+
+[[functions]]
+name = "pub_clock_shell"
+file = "pub_clock_shell.ts"
+kind = "pub"

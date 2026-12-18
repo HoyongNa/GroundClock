@@ -1,0 +1,19 @@
+[package]
+name = "pkg_ui_phase_dial"
+version = "1.0.0"
+role = "ui"
+
+[[functions]]
+name = "sub_phase_dial"
+file = "sub_phase_dial.ts"
+kind = "sub"
+
+[[functions]]
+name = "render_phase_dial"
+file = "PhaseDialCanvas.svelte"
+kind = "core"
+
+[[functions]]
+name = "pub_phase_dial"
+file = "pub_phase_dial.ts"
+kind = "pub"

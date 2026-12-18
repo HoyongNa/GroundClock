@@ -1,0 +1,19 @@
+[package]
+name = "src_time_source"
+version = "1.0.0"
+role = "source"
+
+[[functions]]
+name = "sub_time_source"
+file = "sub_time_source.ts"
+kind = "sub"
+
+[[functions]]
+name = "read_time_source"
+file = "read_time_source.ts"
+kind = "core"
+
+[[functions]]
+name = "pub_time_source"
+file = "pub_time_source.ts"
+kind = "pub"

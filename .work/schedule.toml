@@ -1,0 +1,45 @@
+[scheduler]
+major_cycle_us = 8333
+minor_cycle_us = 8333
+clock_policy = "monotonic_raw_cntvct"
+disable_cstates = true
+wait_strategy = "hybrid_spin"
+
+[[task]]
+name = "clock_ui_120hz"
+core = 7
+period_us = 8333
+priority = 95
+
+[[task]]
+name = "ntp_kalman_sync"
+core = 0
+period_us = 15000000
+priority = 20
+
+[[function_slot]]
+package = "src_time_source"
+function = "read_time_source"
+core = 7
+offset_us = 0
+budget_us = 50
+max_iterations = 1
+compute_target = "simd_c11"
+
+[[function_slot]]
+package = "pkg_clock_kalman"
+function = "step_clock_kalman"
+core = 7
+offset_us = 50
+budget_us = 120
+max_iterations = 1
+compute_target = "simd_c11"
+
+[[function_slot]]
+package = "pkg_ui_phase_dial"
+function = "render_phase_dial"
+core = 7
+offset_us = 200
+budget_us = 1500
+max_iterations = 1
+compute_target = "cpu"

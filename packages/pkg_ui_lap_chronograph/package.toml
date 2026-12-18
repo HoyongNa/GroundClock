@@ -1,0 +1,19 @@
+[package]
+name = "pkg_ui_lap_chronograph"
+version = "1.0.0"
+role = "ui"
+
+[[functions]]
+name = "sub_lap_chronograph"
+file = "sub_lap_chronograph.ts"
+kind = "sub"
+
+[[functions]]
+name = "render_lap_chronograph"
+file = "LapChronograph.svelte"
+kind = "core"
+
+[[functions]]
+name = "pub_lap_chronograph"
+file = "pub_lap_chronograph.ts"
+kind = "pub"

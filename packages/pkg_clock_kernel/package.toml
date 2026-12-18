@@ -1,0 +1,19 @@
+[package]
+name = "pkg_clock_kernel"
+version = "1.0.0"
+role = "core"
+
+[[functions]]
+name = "sub_clock_kernel"
+file = "sub_clock_kernel.ts"
+kind = "sub"
+
+[[functions]]
+name = "step_acados_clock"
+file = "step_acados_clock.ts"
+kind = "core"
+
+[[functions]]
+name = "pub_clock_kernel"
+file = "pub_clock_kernel.ts"
+kind = "pub"
