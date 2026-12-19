@@ -12,7 +12,7 @@ android {
         applicationId = "ai.groundstudio.clock"
         minSdk = 24
         targetSdk = 35
-        versionCode = 2
+        versionCode = 3
         versionName = "1.0.1-zero-lag-tap"
 
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
@@ -52,7 +52,9 @@ android {
             isMinifyEnabled = false
         }
         getByName("release") {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             val ks = file("groundclock.p12")
             signingConfig = if (ks.exists()) {
                 signingConfigs.getByName("release")
